@@ -135,6 +135,7 @@ const getS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){
 const setS=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 let items=[],updated=null,filter='open',view='projects',openId=null;
 const SEG=[['open','قيد التنفيذ'],['urgent','عاجل'],['done','مُسلَّم'],['all','الكل']];
+const TT=p=>(p.client?p.client+' | ':'')+p.title;
 const parts=ms=>{ms=Math.abs(ms);return[Math.floor(ms/864e5),Math.floor(ms%864e5/36e5),Math.floor(ms%36e5/6e4),Math.floor(ms%6e4/1e3)]};
 const clock=p=>{const ms=Date.parse(p.due)-Date.now(),[d,h,m,s]=parts(ms);const L=ms<0?['يوم تأخير','ساعة','دقيقة','ثانية']:['يوم','ساعة','دقيقة','ثانية'];return `<div class="clock">${[d,h,m,s].map((v,i)=>`<div><b>${String(v).padStart(2,'0')}</b><span>${L[i]}</span></div>`).join('')}</div>`};
 function pill(p){
@@ -143,13 +144,13 @@ function pill(p){
   return `<div class="pill">${esc(fShort(d))}<small>${p.delivered?'مُسلَّم':esc(fTime(d))}</small></div>`;
 }
 const cls=p=>p.delivered?'d':p.due&&Date.parse(p.due)<Date.now()?'o u':p.urgent?'u':'';
-const row=p=>`<button class="row ${cls(p)}" data-id="${esc(p.id)}"><span class="st"></span><span><span class="ti">${esc(p.title)}</span><span class="cl">${esc(p.client)}${p.ref?' · '+esc(p.ref):''}</span></span>${pill(p)}</button>`;
+const row=p=>`<button class="row ${cls(p)}" data-id="${esc(p.id)}"><span class="st"></span><span><span class="ti">${esc(TT(p))}</span>${p.ref?`<span class="cl">${esc(p.ref)}</span>`:''}</span>${pill(p)}</button>`;
 const sorted=L=>[...L].sort((a,b)=>(a.delivered-b.delivered)||(b.urgent-a.urgent)||((a.due?Date.parse(a.due):9e15)-(b.due?Date.parse(b.due):9e15)));
 function renderHero(){
   const n=sorted(items.filter(p=>!p.delivered&&p.due))[0];const h=$('hero');
   if(!n||view==='about'){h.hidden=true;return}
   h.hidden=false;h.className='hero'+(n.urgent||Date.parse(n.due)-Date.now()<864e5?' urg':'');
-  h.innerHTML=`<div class="k"><span>${Date.parse(n.due)<Date.now()?'تجاوز موعد التسليم':'أقرب موعد تسليم'}</span><span>${esc(fShort(new Date(n.due)))} · ${esc(fTime(new Date(n.due)))}</span></div><div class="t">${esc(n.title)}</div>${clock(n)}`;
+  h.innerHTML=`<div class="k"><span>${Date.parse(n.due)<Date.now()?'تجاوز موعد التسليم':'أقرب موعد تسليم'}</span><span>${esc(fShort(new Date(n.due)))} · ${esc(fTime(new Date(n.due)))}</span></div><div class="t">${esc(TT(n))}</div>${clock(n)}`;
 }
 function render(){
   const open=items.filter(p=>!p.delivered),C={open:open.length,urgent:open.filter(p=>p.urgent).length,done:items.length-open.length,all:items.length};
@@ -168,7 +169,7 @@ function render(){
 function sheet(){
   const p=items.find(x=>x.id===openId),s=$('sheet');if(!p){closeSheet();return}
   const d=p.due?new Date(p.due):null;
-  s.innerHTML=`<div class="grab"></div><div class="cl">${esc(p.client)}</div><h2>${esc(p.title)}</h2>${p.note?`<div class="no">${esc(p.note)}</div>`:''}
+  s.innerHTML=`<div class="grab"></div><h2>${esc(TT(p))}</h2>${p.note?`<div class="no">${esc(p.note)}</div>`:''}
 ${p.delivered?'':d?clock(p):''}
 <div class="info">${d?`<div><span>موعد التسليم</span><b>${esc(fDay(d))}</b></div><div><span>الساعة</span><b>${esc(fTime(d))}</b></div>`:''}${p.ref?`<div><span>رقم الطلب</span><b>${esc(p.ref)}</b></div>`:''}<div><span>الحالة</span><b>${p.delivered?'مُسلَّم':p.urgent?'عاجل · قيد التنفيذ':'قيد التنفيذ'}</b></div></div>
 <button class="tg" role="switch" data-t="delivered" aria-checked="${!!p.delivered}"><span><b>تم التسليم</b><small>تحديد المشروع كمُسلَّم</small></span><span class="sw"></span></button>
