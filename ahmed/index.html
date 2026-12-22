@@ -138,11 +138,9 @@ const SEG=[['open','قيد التنفيذ'],['urgent','عاجل'],['done','مُ�
 const parts=ms=>{ms=Math.abs(ms);return[Math.floor(ms/864e5),Math.floor(ms%864e5/36e5),Math.floor(ms%36e5/6e4),Math.floor(ms%6e4/1e3)]};
 const clock=p=>{const ms=Date.parse(p.due)-Date.now(),[d,h,m,s]=parts(ms);const L=ms<0?['يوم تأخير','ساعة','دقيقة','ثانية']:['يوم','ساعة','دقيقة','ثانية'];return `<div class="clock">${[d,h,m,s].map((v,i)=>`<div><b>${String(v).padStart(2,'0')}</b><span>${L[i]}</span></div>`).join('')}</div>`};
 function pill(p){
-  if(p.delivered) return `<div class="pill">مُسلَّم<small>✓</small></div>`;
   if(!p.due) return `<div class="pill">—<small>بلا موعد</small></div>`;
-  const ms=Date.parse(p.due)-Date.now(),[d,h,m]=parts(ms);
-  const v=d?`${d} يوم`:h?`${h} س ${m} د`:`${m} دقيقة`;
-  return `<div class="pill">${ms<0?'متأخر':v}<small>${ms<0?v:fShort(new Date(p.due))}</small></div>`;
+  const d=new Date(p.due);
+  return `<div class="pill">${esc(fShort(d))}<small>${p.delivered?'مُسلَّم':esc(fTime(d))}</small></div>`;
 }
 const cls=p=>p.delivered?'d':p.due&&Date.parse(p.due)<Date.now()?'o u':p.urgent?'u':'';
 const row=p=>`<button class="row ${cls(p)}" data-id="${esc(p.id)}"><span class="st"></span><span><span class="ti">${esc(p.title)}</span><span class="cl">${esc(p.client)}${p.ref?' · '+esc(p.ref):''}</span></span>${pill(p)}</button>`;
