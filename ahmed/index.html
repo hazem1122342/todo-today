@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مشاريع أحمد السلطي – N24</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="مشاريع أحمد">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#013036">
+<style>
+@font-face{font-family:Expo;src:url(../expo-r.ttf);font-weight:400}
+@font-face{font-family:Expo;src:url(../expo-m.ttf);font-weight:500}
+@font-face{font-family:Expo;src:url(../expo-b.ttf);font-weight:700}
+:root{color-scheme:light dark;--jade:#013036;--ember:#FE6B01;--lagoon:#5FEAD5;--glacier:#CCEAF2;--bg:light-dark(#F2EEE3,#00191C);--card:light-dark(#FCFAF5,#06292D);--ink:light-dark(#0B2226,#F2EEE3);--muted:light-dark(#5C6968,#9DB5B3);--line:light-dark(#E1DACB,#12403F);--soft:light-dark(#E7F2F0,#0B3A3F)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Expo,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--jade);color:#F2EEE3;padding:calc(18px + env(safe-area-inset-top)) 18px 24px;border-radius:0 0 28px 28px}
+.wrap{max-width:640px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{height:40px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%}
+h1{font-size:30px;line-height:1.15;margin:20px 0 4px;font-weight:700}
+.sub{color:var(--glacier);font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.stat{background:#0B434A;border-radius:16px;padding:10px 12px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--glacier)}
+.stat.u b{color:var(--ember)}.stat.d b{color:var(--lagoon)}
+main{padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.tabs button{flex:none;font:500 15px Expo,sans-serif;padding:9px 16px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--jade);color:#F2EEE3;border-color:var(--jade)}
+.p{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.p.urgent{border-color:var(--ember);box-shadow:inset -5px 0 0 var(--ember)}
+.p.done{opacity:.72}
+.cl{font-size:13.5px;color:var(--muted)}
+.ti{font-weight:700;font-size:17.5px;line-height:1.35;margin:2px 0 4px}
+.p.done .ti{text-decoration:line-through}
+.no{font-size:14px;color:var(--muted)}
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 10px;text-align:center}
+.cd div{background:var(--soft);border-radius:12px;padding:8px 4px}
+.cd b{display:block;font-size:24px;line-height:1.1}
+.cd span{font-size:12.5px;color:var(--muted)}
+.urgent .cd div{background:light-dark(#FFE9DA,#3A2412)}.urgent .cd b{color:var(--ember)}
+.cd.over div{background:var(--ember);color:#fff}.cd.over span{color:#fff}
+.cd.fin{grid-template-columns:1fr}.cd.fin div{background:var(--jade);color:#F2EEE3}.cd.fin span{color:var(--glacier)}
+.due{font-size:14px;margin-bottom:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;margin-bottom:12px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts button{font:500 15px Expo,sans-serif;min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.acts button:focus-visible,.tabs button:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
+.acts .bd[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#F2EEE3}
+.acts .bu[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><img src="../logo.svg" alt="N24 Creative Agency"><div class="dots"><i style="background:#FE6B01"></i><i style="background:#5FEAD5"></i><i style="background:#CCEAF2"></i></div></div>
+  <h1>مشاريع أحمد السلطي</h1>
+  <div class="sub" id="sub">جارٍ التحميل…</div>
+  <div class="stats" id="stats"></div>
+</div></header>
+<main class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div id="list"><div class="empty">جارٍ تحميل المشاريع…</div></div>
+  <div class="foot">تُحدَّث القائمة تلقائيًا عند فتح التطبيق</div>
+</main>
+<script>
+{
+const TZ='Asia/Riyadh',KEY='n24ahmed.state';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ar-EG-u-nu-latn';
+const fDay=d=>new Intl.DateTimeFormat(L,{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).format(d);
+const fTime=d=>new Intl.DateTimeFormat(L,{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(d);
+const getS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
+const setS=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+let items=[],meta=null,filter='all';
+const F=[['all','الكل'],['open','قيد التنفيذ'],['urgent','عاجل'],['done','تم التسليم']];
+function merge(list){const s=getS();return list.map(p=>({...p,...(s[p.id]||{})}))}
+function cd(p){
+  if(p.delivered) return `<div class="cd fin"><div><b>تم التسليم</b><span>أُنجز المشروع</span></div></div>`;
+  if(!p.due) return '';
+  let ms=Date.parse(p.due)-Date.now();const over=ms<0;ms=Math.abs(ms);
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  return `<div class="cd${over?' over':''}"><div><b>${d}</b><span>${over?'يوم تأخير':'يوم'}</span></div><div><b>${h}</b><span>ساعة</span></div><div><b>${m}</b><span>دقيقة</span></div></div>`;
+}
+function card(p){
+  const d=p.due?new Date(p.due):null;
+  return `<article class="p${p.urgent&&!p.delivered?' urgent':''}${p.delivered?' done':''}">
+<div class="cl">${esc(p.client)}</div><div class="ti">${esc(p.title)}</div>${p.note?`<div class="no">${esc(p.note)}</div>`:''}
+${cd(p)}
+${d?`<div class="due">موعد التسليم: <b>${esc(fDay(d))} — ${esc(fTime(d))}</b></div>`:''}
+<div class="meta">${p.ref?`<span class="chip">${esc(p.ref)}</span>`:''}${p.urgent&&!p.delivered?'<span class="chip" style="color:var(--ember);border-color:var(--ember)">عاجل</span>':''}</div>
+<div class="acts"><button class="bd" data-a="delivered" data-id="${esc(p.id)}" aria-pressed="${!!p.delivered}">${p.delivered?'✓ تم التسليم':'تحديد كمُسلَّم'}</button><button class="bu" data-a="urgent" data-id="${esc(p.id)}" aria-pressed="${!!p.urgent}">${p.urgent?'عاجل':'تحديد كعاجل'}</button></div>
+</article>`;
+}
+function render(){
+  const open=items.filter(p=>!p.delivered),urg=open.filter(p=>p.urgent),done=items.filter(p=>p.delivered);
+  $('stats').innerHTML=`<div class="stat"><b>${open.length}</b><span>قيد التنفيذ</span></div><div class="stat u"><b>${urg.length}</b><span>عاجل</span></div><div class="stat d"><b>${done.length}</b><span>تم التسليم</span></div>`;
+  $('tabs').innerHTML=F.map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join('');
+  let L2=filter==='open'?open:filter==='urgent'?urg:filter==='done'?done:items;
+  L2=[...L2].sort((a,b)=>(a.delivered-b.delivered)||(b.urgent-a.urgent)||((a.due?Date.parse(a.due):9e15)-(b.due?Date.parse(b.due):9e15)));
+  $('list').innerHTML=L2.length?L2.map(card).join(''):'<div class="empty">لا توجد مشاريع في هذا التصنيف</div>';
+  const up=meta?new Date(meta):null;
+  $('sub').textContent=fDay(new Date())+(up?' · آخر تحديث: '+fDay(up)+' '+fTime(up):'');
+}
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const p=items.find(x=>x.id===b.dataset.id);if(!p)return;
+  p[b.dataset.a]=!p[b.dataset.a];const s=getS();s[p.id]={...(s[p.id]||{}),[b.dataset.a]:p[b.dataset.a]};setS(s);render();
+});
+async function load(){
+  try{const r=await fetch('projects.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();items=merge(j.projects||[]);meta=j.updated;render()}
+  catch(err){if(!items.length)$('list').innerHTML='<div class="empty">تعذّر تحميل المشاريع، يُرجى التحقق من الاتصال.</div>'}
+}
+load();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+setInterval(()=>items.length&&render(),30000);
+setInterval(load,300000);
+}
+</script>
+</body>
+</html>
