@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T13:46:00+03:00",
+ "updated": "2026-12-23T12:15:00+03:00",
  "projects": [
   {
    "id": "br0188",
@@ -7,9 +7,9 @@
    "client": "طيران السعودية",
    "ref": "BR/0188",
    "due": "2026-12-22T14:00:00+03:00",
-   "note": "طلب رقم DR/P01/2026/16",
-   "urgent": true,
-   "delivered": false
+   "note": "تم العرض على العميل في اجتماع 22 ديسمبر",
+   "urgent": false,
+   "delivered": true
   },
   {
    "id": "br0199",
@@ -17,8 +17,8 @@
    "client": "SAFE ENTERPRISE",
    "ref": "BR/0199",
    "due": "2026-12-24T11:00:00+03:00",
-   "note": "بانتظار الاعتماد في Odoo",
-   "urgent": false,
+   "note": "معتمد في Odoo",
+   "urgent": true,
    "delivered": false
   },
   {
@@ -37,6 +37,14 @@
    "ref": "BR/0196",
    "due": "2027-01-06T10:00:00+03:00",
    "note": "بانتظار الاعتماد في Odoo",
+   "urgent": false,
+   "delivered": false
+  },
+  {
+   "id": "rff",
+   "client": "روشن",
+   "title": "جناح منتدى مستقبل العقار (RFF) 2027",
+   "note": "يُلتزم بالقالب المرفق مع عدم ذكر اسم الشركة، ويُراعى وجود مجسّم في الجناح عند تصميم رحلة الزائر",
    "urgent": false,
    "delivered": false
   }
