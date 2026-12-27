@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:15:00+03:00",
+ "updated": "2026-12-27T11:50:00+03:00",
  "projects": [
   {
    "id": "br0188",
@@ -7,9 +7,9 @@
    "client": "طيران السعودية",
    "ref": "BR/0188",
    "due": "2026-12-22T14:00:00+03:00",
-   "note": "تم العرض على العميل في اجتماع 22 ديسمبر",
-   "urgent": false,
-   "delivered": true
+   "note": "لم يتم التسليم بعد",
+   "urgent": true,
+   "delivered": false
   },
   {
    "id": "br0199",
@@ -17,9 +17,9 @@
    "client": "SAFE ENTERPRISE",
    "ref": "BR/0199",
    "due": "2026-12-24T11:00:00+03:00",
-   "note": "معتمد في Odoo",
-   "urgent": true,
-   "delivered": false
+   "note": "تم التسليم",
+   "urgent": false,
+   "delivered": true
   },
   {
    "id": "restatex",
