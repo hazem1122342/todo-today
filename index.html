@@ -97,7 +97,7 @@ function rel(due){
 }
 function card(x){
   const r=x.due?rel(x.due):{txt:'بدون موعد',lvl:5};
-  const urgent=!x.done&&r.lvl<=1;
+  const urgent=!x.done&&r.lvl<=2;
   return `<div class="task${urgent?' urgent':''}${x.done?' done':''}" data-id="${esc(x.id)}">
 <button class="tick" aria-label="تم" data-id="${esc(x.id)}">✓</button>
 <div class="ti">${esc(x.title)}</div>
@@ -107,9 +107,12 @@ ${x.note?`<div class="no">${esc(x.note)}</div>`:''}
 function render(){
   const open=tasks.filter(t=>!t.done).sort((a,b)=>(a.due?Date.parse(a.due):9e15)-(b.due?Date.parse(b.due):9e15));
   const done=tasks.filter(t=>t.done);
-  const groups=[['متأخر والنهارده',[]],['بكرة',[]],['الأسبوع ده',[]],['بعدين',[]]];
-  for(const t of open){const l=t.due?rel(t.due).lvl:5;groups[l<=1?0:l===2?1:l===3?2:3][1].push(t)}
-  $('list').innerHTML=open.length?groups.filter(g=>g[1].length).map(g=>`<h2>${g[0]}<small>${g[1].length}</small></h2>`+g[1].map(card).join('')).join(''):'<div class="empty">مفيش مطلوب منك دلوقتي</div>';
+  const urg=open.filter(t=>t.due&&rel(t.due).lvl<=2);
+  const order=(meta&&meta.owners)||[];const own={};
+  for(const t of open){const o=t.owner||'مهام تانية';(own[o]=own[o]||[]).push(t)}
+  const names=[...order.filter(o=>own[o]),...Object.keys(own).filter(o=>!order.includes(o))];
+  const groups=[['🔥 عاجل · متأخر والنهارده وبكرة',urg],...names.map(o=>[o,own[o]])];
+  $('list').innerHTML=open.length?groups.filter(g=>g[1].length).map(g=>`<h2>${esc(g[0])}<small>${g[1].length}</small></h2>`+g[1].map(card).join('')).join(''):'<div class="empty">مفيش مطلوب منك دلوقتي</div>';
   $('doneBox').hidden=!done.length;$('doneSum').textContent=`تم (${done.length})`;$('doneList').innerHTML=done.map(card).join('');
   const today=open.filter(t=>t.due&&rel(t.due).lvl<=1).length,week=open.filter(t=>t.due&&rel(t.due).lvl<=3).length;
   $('stats').innerHTML=`<div class="stat hot"><b>${today}</b><span>النهارده</span></div><div class="stat"><b>${week}</b><span>خلال أسبوع</span></div><div class="stat"><b>${open.length}</b><span>كل المفتوح</span></div>`;
@@ -132,7 +135,7 @@ async function load(){
   try{
     const r=await fetch('tasks.json?t='+Date.now(),{cache:'no-store'});
     const j=await r.json();const d=getDone();
-    tasks=(j.tasks||[]).map(x=>({...x,done:!!d[x.id]||!!x.done}));meta={updated:j.updated};render();
+    tasks=(j.tasks||[]).map(x=>({...x,done:!!d[x.id]||!!x.done}));meta={updated:j.updated,owners:j.owners};render();
   }catch(err){if(!tasks.length)$('msg').textContent='مفيش اتصال — اسحب لتحت عشان تحدّث.'}
 }
 load();
