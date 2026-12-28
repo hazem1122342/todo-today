@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T11:50:00+03:00",
+ "updated": "2026-12-28T11:30:00+03:00",
  "projects": [
   {
    "id": "br0188",
@@ -7,9 +7,9 @@
    "client": "طيران السعودية",
    "ref": "BR/0188",
    "due": "2026-12-22T14:00:00+03:00",
-   "note": "لم يتم التسليم بعد",
-   "urgent": true,
-   "delivered": false
+   "note": "تم التسليم",
+   "urgent": false,
+   "delivered": true
   },
   {
    "id": "br0199",
